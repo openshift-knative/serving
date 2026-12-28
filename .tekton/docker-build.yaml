@@ -544,15 +544,6 @@ spec:
       values:
       - "false"
   - name: sast-crypto-scan
-    taskRef:
-      resolver: bundles
-      params:
-      - name: kind
-        value: task
-      - name: name
-        value: sast-crypto-scan-oci-ta
-      - name: bundle
-        value: quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.1@sha256:1da7fafa4903cfa2f4f77593da9beabecc49cf854feb33e9c0cb86d36fa95a31
     params:
     - name: image-digest
       value: $(tasks.build-image-index.results.IMAGE_DIGEST)
@@ -562,6 +553,15 @@ spec:
       value: $(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)
     runAfter:
     - build-image-index
+    taskRef:
+      params:
+      - name: kind
+        value: task
+      - name: name
+        value: sast-crypto-scan-oci-ta
+      - name: bundle
+        value: quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.1@sha256:1da7fafa4903cfa2f4f77593da9beabecc49cf854feb33e9c0cb86d36fa95a31
+      resolver: bundles
     when:
     - input: $(params.skip-checks)
       operator: in
